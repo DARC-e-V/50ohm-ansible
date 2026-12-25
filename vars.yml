@@ -38,9 +38,15 @@ nginx_vhosts:
         try_files $uri $uri/ =404;
       }
       # The old website from July 2025
+      location "/oldpast" {
+        rewrite ^/oldpast$ /oldpast/ permanent;
+        alias /var/www/50ohm.de_202507/;
+        try_files $uri $uri/ =404;
+      }
+      # The old website from December 2026
       location "/past" {
         rewrite ^/past$ /past/ permanent;
-        alias /var/www/50ohm.de/;
+        alias /var/www/50ohm.de_202612/;
         try_files $uri $uri/ =404;
       }
       # Set to a different path for testing purposes
